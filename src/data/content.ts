@@ -10,6 +10,7 @@ export const PROFILE = {
   youtubeChannelName: 'Practical Neuromarketing',
   youtubeHandle: '@business_strategy_consultant',
   youtubeUrl: 'https://www.youtube.com/@business_strategy_consultant',
+  youtubePlaylistUrl: 'https://www.youtube.com/playlist?list=PLEVmm_mKm960',
   driveFolderId: '1iBPFEB1vGsgsSDGgWbdLxAHEWdGu2F0V',
   driveFolderUrl:
     'https://drive.google.com/drive/folders/1iBPFEB1vGsgsSDGgWbdLxAHEWdGu2F0V',
@@ -86,12 +87,19 @@ export type VideoCategory =
   | 'Industri Kesehatan'
   | 'FMCG & Skala';
 
+export type VideoFormat = 'long' | 'short';
+
 export interface YouTubeVideoItem {
   id: string;
   title: string;
+  format?: VideoFormat;
   category: Exclude<VideoCategory, 'Semua'>;
   series: string;
   summary: string;
+  publishedAt?: string;
+  publishedLabel?: string;
+  viewCount?: number;
+  viewLabel?: string;
 }
 
 export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
@@ -102,6 +110,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Consumer Brain Hackers',
     summary:
       'Membahas pergeseran pola belanja konsumen Indonesia dan cara menyusun audit makna pelanggan agar merek tetap relevan dan dipilih.',
+    publishedAt: '2026-12-20',
+    viewCount: 2626,
   },
   {
     id: 'AZCe_h9z-GE',
@@ -111,6 +121,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Bedah Bisnis',
     summary:
       'Analisis model operasional, pemicu psikologis pelanggan diet, dan struktur pertumbuhan agresif di industri makanan sehat.',
+    publishedAt: '2026-12-13',
+    viewCount: 146,
   },
   {
     id: 'WtQDkAqHM-Q',
@@ -119,6 +131,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Perspektif Strategi',
     summary:
       'Pelajaran abadi seputar disiplin alokasi modal, reputasi bisnis jangka panjang, dan rasionalitas pengambilan keputusan.',
+    publishedAt: '2026-12-22',
+    viewCount: 339,
   },
   {
     id: 'xfns0x1kh0s',
@@ -128,6 +142,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Laboratorium Perilaku',
     summary:
       'Strategi transformasi layanan kesehatan dari fokus aset fisik menjadi ekosistem kesehatan berkelanjutan berbasis kepercayaan pasien.',
+    publishedAt: '2026-10-16',
+    viewCount: 777,
   },
   {
     id: 'SS3z9OT2BTg',
@@ -137,6 +153,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Laboratorium Perilaku',
     summary:
       'Bagaimana rumah sakit memanfaatkan data kesehatan harian untuk membangun hubungan preventif dan retensi pasien jangka panjang.',
+    publishedAt: '2026-11-08',
+    viewCount: 214,
   },
   {
     id: 'mro48t0TyNA',
@@ -145,6 +163,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Bedah Bisnis',
     summary:
       'Studi neuromarketing industri konstruksi dan coating: pelanggan tidak sekadar membeli warna, tetapi perlindungan investasi dan ketenangan.',
+    publishedAt: '2026-12-04',
+    viewCount: 111,
   },
   {
     id: 'KlB7Zauox6c',
@@ -153,6 +173,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Laboratorium Perilaku',
     summary:
       'Mengapa keunggulan medis saja belum cukup memenangkan pasar estetika tanpa komunikasi nilai dan pengalaman pasien yang terstruktur.',
+    publishedAt: '2026-11-29',
+    viewCount: 79,
   },
   {
     id: 'w1HhroaASzM',
@@ -161,6 +183,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Strategi Profitabilitas',
     summary:
       'Bedah struktur biaya distribusi, perang diskon, dan langkah menjaga margin bersih di bisnis produk konsumsi massal.',
+    publishedAt: '2026-11-25',
+    viewCount: 176,
   },
   {
     id: 'Uj4PAW3mxZo',
@@ -170,6 +194,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Bedah Bisnis',
     summary:
       'Alasan strategis, kesiapan psikologis pemilik, dan prasyarat sistem operasional di balik keputusan ekspansi waralaba.',
+    publishedAt: '2026-12-04',
+    viewCount: 218,
   },
   {
     id: 'gVJuZ-D55D4',
@@ -178,6 +204,8 @@ export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
     series: 'Tata Kelola Bisnis',
     summary:
       'Mengidentifikasi friksi internal, kesiapan suksesi lintas generasi, dan tata kelola profesional demi keberlanjutan bisnis keluarga.',
+    publishedAt: '2026-10-20',
+    viewCount: 769,
   },
 ];
 

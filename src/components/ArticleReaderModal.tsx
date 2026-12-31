@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Download, ExternalLink, Play, X } from 'lucide-react';
+import { Download, Play, X } from 'lucide-react';
 import { ArticleItem } from '../data/articles';
 import { PROFILE } from '../data/content';
 
@@ -98,15 +98,6 @@ export function ArticleReaderModal({
                 Video Terkait
               </button>
             )}
-            <a
-              href={article.driveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[#D6CEBE] bg-white px-3 py-1.5 text-xs font-medium text-[#1C1917] whitespace-nowrap shrink-0 hover:border-[#1C1917]"
-            >
-              Buka di Drive
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
             <a
               href={article.bitlyUrl}
               target="_blank"

@@ -17,7 +17,8 @@ const INQUIRY_TOPICS = [
   'Audit Perilaku Konsumen',
 ];
 
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${PROFILE.contactEmail}`;
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = '90cdd842-0da2-4e1d-b268-72ca5bfcaaa9';
 
 export function ContactSection() {
   const [name, setName] = useState('');
@@ -25,14 +26,13 @@ export function ContactSection() {
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState(INQUIRY_TOPICS[0]);
   const [message, setMessage] = useState('');
-  const [honeypot, setHoneypot] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sendFailed, setSendFailed] = useState(false);
-  const [activationNotice, setActivationNotice] = useState(false);
 
   const emailSubject = `[${PROFILE.brand}] ${topic} — ${name}`;
   const formattedBrief = `Permintaan ${topic} — ${PROFILE.brand}\nNama: ${name}\nOrganisasi: ${organization || '-'}\nEmail Pengirim: ${email}\n\nPesan:\n${message}`;
@@ -50,49 +50,46 @@ export function ContactSection() {
 
     setError(null);
     setSendFailed(false);
-    setActivationNotice(false);
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const formData = new FormData();
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append('subject', emailSubject);
+      formData.append('from_name', PROFILE.brand);
+      formData.append('name', name.trim());
+      formData.append('email', email.trim());
+      formData.append('organization', organization.trim() || '-');
+      formData.append('topic', topic);
+      formData.append('message', message.trim());
+      if (botcheck) {
+        formData.append('botcheck', 'true');
+      }
+
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: emailSubject,
-          _template: 'table',
-          _replyto: email.trim(),
-          _honey: honeypot,
-          Nama: name.trim(),
-          Organisasi: organization.trim() || '-',
-          Email: email.trim(),
-          Topik: topic,
-          Pesan: message.trim(),
-        }),
+        body: formData,
       });
 
       const payload = (await response.json().catch(() => null)) as {
-        success?: string | boolean;
+        success?: boolean;
         message?: string;
       } | null;
 
-      if (!response.ok || payload?.success === 'false' || payload?.success === false) {
-        const msg = payload?.message || '';
-        if (msg.toLowerCase().includes('activat')) {
-          setActivationNotice(true);
-          setSubmitted(true);
-          return;
-        }
-        throw new Error(msg || 'Gagal mengirim pesan otomatis.');
+      if (!response.ok || !payload?.success) {
+        throw new Error(
+          payload?.message || `Gagal mengirim pesan (kode ${response.status}).`
+        );
       }
 
       setSubmitted(true);
-    } catch {
+    } catch (err) {
       setSendFailed(true);
+      const detail = err instanceof Error ? err.message : '';
       setError(
-        `Pengiriman otomatis sedang tidak dapat menjangkau server email. Anda tetap bisa mengirim langsung ke ${PROFILE.contactEmail} atau menyalin pesan di bawah.`
+        detail
+          ? `Gagal mengirim pesan otomatis: ${detail}`
+          : `Pengiriman otomatis sedang terkendala jaringan. Silakan kirim langsung lewat aplikasi email ke ${PROFILE.contactEmail} atau salin pesan di bawah.`
       );
     } finally {
       setIsSubmitting(false);
@@ -108,7 +105,6 @@ export function ContactSection() {
     setSubmitted(false);
     setError(null);
     setSendFailed(false);
-    setActivationNotice(false);
   };
 
   const handleCopy = async () => {
@@ -197,37 +193,21 @@ export function ContactSection() {
                   <div>
                     <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E4D2B]">
                       <Check className="h-4 w-4" aria-hidden="true" />
-                      {activationNotice
-                        ? 'Menunggu Aktivasi Pertama Email'
-                        : 'Pesan Berhasil Terkirim'}
+                      Pesan Berhasil Terkirim
                     </p>
                     <h3 className="mt-2 font-serif text-2xl font-medium text-[#1C1917]">
                       Terima kasih, {name}.
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-                      {activationNotice ? (
-                        <>
-                          Sistem sedang menunggu konfirmasi aktivasi pertama
-                          dari inbox{' '}
-                          <span className="font-medium text-[#1C1917]">
-                            {PROFILE.contactEmail}
-                          </span>
-                          . Setelah tombol aktivasi diklik satu kali di email
-                          tersebut, semua pesan berikutnya akan masuk otomatis.
-                        </>
-                      ) : (
-                        <>
-                          Pesan Anda telah dikirim secara otomatis ke{' '}
-                          <span className="font-medium text-[#1C1917]">
-                            {PROFILE.contactEmail}
-                          </span>
-                          . Tim kami akan membalas ke alamat{' '}
-                          <span className="font-medium text-[#1C1917]">
-                            {email}
-                          </span>
-                          .
-                        </>
-                      )}
+                      Pesan Anda telah dikirim secara otomatis ke{' '}
+                      <span className="font-medium text-[#1C1917]">
+                        {PROFILE.contactEmail}
+                      </span>
+                      . Tim kami akan membalas ke alamat{' '}
+                      <span className="font-medium text-[#1C1917]">
+                        {email}
+                      </span>
+                      .
                     </p>
                   </div>
 
@@ -262,14 +242,13 @@ export function ContactSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                  {/* Hidden anti-spam honeypot */}
+                  {/* Hidden Web3Forms anti-spam botcheck */}
                   <input
-                    type="text"
-                    name="_honey"
-                    value={honeypot}
-                    onChange={(e) => setHoneypot(e.target.value)}
+                    type="checkbox"
+                    name="botcheck"
+                    checked={botcheck}
+                    onChange={(e) => setBotcheck(e.target.checked)}
                     tabIndex={-1}
-                    autoComplete="off"
                     className="hidden"
                     aria-hidden="true"
                   />
