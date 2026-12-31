@@ -5,6 +5,7 @@ export const PROFILE = {
   shortName: 'Hengky Njoto Widjaja',
   role: 'Konsultan Strategi Bisnis & Practical Neuromarketing',
   city: 'Bandung, Indonesia',
+  contactEmail: 'smartworkshop123@gmail.com',
   portrait: '/assets/aistudio/_J2G3917__1__b9550e60.jpg',
   youtubeChannelName: 'Practical Neuromarketing',
   youtubeHandle: '@business_strategy_consultant',
