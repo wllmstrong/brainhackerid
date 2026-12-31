@@ -1,0 +1,6 @@
+{
+  "name": "BRAINHACKER.ID",
+  "description": "Profil profesional, portofolio strategi bisnis, kanal video Practical Neuromarketing, dan arsip artikel terintegrasi Google Drive milik Hengky Njoto Widjaja, S.E., M.M.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
