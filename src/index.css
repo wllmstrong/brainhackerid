@@ -49,3 +49,44 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes portrait-breathe {
+  0%,
+  42%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  70% {
+    transform: scale(1.035) translate3d(0, -0.4%, 0);
+  }
+}
+
+@keyframes portrait-sheen {
+  0%,
+  70% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+  92% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.portrait-breathe {
+  animation: portrait-breathe 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.portrait-sheen {
+  animation: portrait-sheen 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+

@@ -79,15 +79,21 @@ export function HeroSection({
           {/* Right portrait frame — maintains natural portrait ratio and scales to viewport height */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
             <figure className="flex w-full max-w-[360px] flex-col lg:w-auto lg:max-w-none">
-              <div className="relative overflow-hidden rounded-lg border border-[#243E63] bg-[#0B192C] aspect-[4/5] w-full lg:h-[clamp(240px,46vh,460px)] lg:w-auto lg:aspect-[4/5]">
+              <div className="group relative overflow-hidden rounded-lg border border-[#243E63] bg-[#0B192C] aspect-[4/5] w-full transition-colors duration-500 hover:border-[#F5C542]/55 lg:h-[clamp(240px,46vh,460px)] lg:w-auto lg:aspect-[4/5]">
                 {!imgError ? (
-                  <img
-                    src={PROFILE.portrait}
-                    alt="Potret profesional Hengky Njoto Widjaja, S.E., M.M."
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgError(true)}
-                    className="h-full w-full object-cover object-top"
-                  />
+                  <>
+                    <img
+                      src={PROFILE.portrait}
+                      alt="Potret profesional Hengky Njoto Widjaja, S.E., M.M."
+                      referrerPolicy="no-referrer"
+                      onError={() => setImgError(true)}
+                      className="portrait-breathe h-full w-full object-cover object-top"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="portrait-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#F5C542]/18 to-transparent"
+                    />
+                  </>
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#173054] to-[#0B192C] p-8 text-center text-white">
                     <span className="font-serif text-4xl font-medium text-[#F5C542]">
