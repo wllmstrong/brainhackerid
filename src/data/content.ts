@@ -3,7 +3,7 @@ export const PROFILE = {
   logo: '/assets/aistudio/Golden_Neural_Brain_Marketing_Logo-removebg-preview_74f2f9dc.png',
   name: 'Hengky Njoto Widjaja, S.E., M.M.',
   shortName: 'Hengky Njoto Widjaja',
-  role: 'Konsultan Strategi Bisnis, Practical Neuromarketing & In-House Training',
+  role: 'Modern Business Scientist, Practical Neuromarketing & In-House Training',
   city: 'Bandung, Indonesia',
   contactEmail: 'smartworkshop123@gmail.com',
   portrait: '/assets/aistudio/_J2G3917__1__b9550e60.jpg',
@@ -25,6 +25,76 @@ export const PROFILE = {
   quote:
     'Konsumen jarang membeli sekadar fitur produk — mereka membeli perlindungan risiko, rasa yakin, dan ketenangan pikiran saat mengambil keputusan.',
 };
+
+export interface HeroQuoteItem {
+  text: string;
+  sourceLabel: string;
+  kind: 'video' | 'article';
+  targetId: string;
+}
+
+export const HERO_QUOTES: HeroQuoteItem[] = [
+  {
+    text: 'Pelanggan jarang menolak karena harga mahal — mereka mundur karena takut kecewa.',
+    sourceLabel: 'Video · Brain Hacker',
+    kind: 'video',
+    targetId: 'YUssL9pc1kU',
+  },
+  {
+    text: 'Konsumen Indonesia tidak berhenti belanja — mereka sedang mengaudit uang, waktu, energi, dan makna.',
+    sourceLabel: 'Video · Konsumen 2027',
+    kind: 'video',
+    targetId: 'Vq6eD5Gn37o',
+  },
+  {
+    text: 'Diskon tidak pernah menciptakan kesetiaan sejati — pengalaman konsistenlah yang membuat pelanggan kembali.',
+    sourceLabel: 'E-Book · Loyalitas Pelanggan',
+    kind: 'article',
+    targetId: 'rahasia-loyalitas-pelanggan',
+  },
+  {
+    text: 'Jebakan terbesar pebisnis: sangat paham produk, tetapi gagal paham cara konsumen memilih.',
+    sourceLabel: 'Video · Brain Hacker',
+    kind: 'video',
+    targetId: 'xf6PG1Lbn14',
+  },
+  {
+    text: 'Musuh terbesar bisnis sering kali bukan kompetitor, melainkan keputusan impulsif kita sendiri.',
+    sourceLabel: 'Video · Warisan Warren Buffett',
+    kind: 'video',
+    targetId: 'WtQDkAqHM-Q',
+  },
+  {
+    text: 'Pada produk berisiko salah pilih, pelanggan tidak membeli warna — mereka membeli perlindungan dan ketenangan.',
+    sourceLabel: 'E-Book · Propan Seri 2',
+    kind: 'article',
+    targetId: 'the-business-behind-the-color-propan-seri-2',
+  },
+  {
+    text: 'Omzet besar tidak otomatis menyehatkan kas — tumbuh lebih besar belum tentu lebih kuat.',
+    sourceLabel: 'E-Book · Bisnis FMCG 2027',
+    kind: 'article',
+    targetId: 'bisnis-fmcg-2027',
+  },
+  {
+    text: 'Ancaman terbesar bisnis keluarga bukan kompetitor, melainkan kerapuhan tata kelola dari dalam.',
+    sourceLabel: 'E-Book · Bisnis Keluarga',
+    kind: 'article',
+    targetId: 'ancaman-bisnis-keluarga',
+  },
+  {
+    text: 'Yang dijual waralaba bukan sekadar peluang, melainkan kepastian dari sistem yang sudah terbukti.',
+    sourceLabel: 'Video · Brain Hacker',
+    kind: 'video',
+    targetId: 'Q2bKEVKk9uI',
+  },
+  {
+    text: 'Keunggulan teknis saja belum cukup menang — rasa percaya pasien ditentukan sebelum ruang tindakan.',
+    sourceLabel: 'E-Book · Klinik Estetika',
+    kind: 'article',
+    targetId: 'klinik-aesthetic-medicine',
+  },
+];
 
 export interface CredentialItem {
   value: string;

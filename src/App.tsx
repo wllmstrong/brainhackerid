@@ -48,6 +48,17 @@ export default function App() {
     setActiveArticle(article);
   };
 
+  const handleOpenArticleById = (articleId: string) => {
+    const found = allArticles.find((item) => item.id === articleId);
+    if (found) {
+      handleOpenLatestArticle(found);
+    } else {
+      document
+        .getElementById('artikel')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#F8F6F1] text-[#1C1917]">
       <Header
@@ -64,6 +75,7 @@ export default function App() {
           }
           onOpenLatestVideo={handleOpenLatestVideo}
           onOpenLatestArticle={handleOpenLatestArticle}
+          onOpenArticleById={handleOpenArticleById}
         />
         <ProfileSection />
         <PortfolioSection onWatchVideo={handleSelectVideo} />

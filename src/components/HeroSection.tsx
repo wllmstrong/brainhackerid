@@ -1,6 +1,17 @@
-import { useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, BookOpen, Play } from 'lucide-react';
-import { KEY_CREDENTIALS, PROFILE, YouTubeVideoItem } from '../data/content';
+import { useEffect, useState } from 'react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  BookOpen,
+  ChevronRight,
+  Play,
+} from 'lucide-react';
+import {
+  HERO_QUOTES,
+  KEY_CREDENTIALS,
+  PROFILE,
+  YouTubeVideoItem,
+} from '../data/content';
 import { ArticleItem } from '../data/articles';
 import { getVideoDateLabel, getVideoViewLabel } from '../lib/formatVideoMeta';
 
@@ -11,7 +22,10 @@ interface HeroSectionProps {
   isLatestArticleUnseen?: boolean;
   onOpenLatestVideo: (videoId: string) => void;
   onOpenLatestArticle: (article: ArticleItem) => void;
+  onOpenArticleById?: (articleId: string) => void;
 }
+
+const QUOTE_INTERVAL_MS = 10000;
 
 export function HeroSection({
   latestVideo,
@@ -20,14 +34,44 @@ export function HeroSection({
   isLatestArticleUnseen = false,
   onOpenLatestVideo,
   onOpenLatestArticle,
+  onOpenArticleById,
 }: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
   const [failedVideoThumbId, setFailedVideoThumbId] = useState<string | null>(null);
   const [failedArticleThumbId, setFailedArticleThumbId] = useState<string | null>(null);
+  const [quoteIndex, setQuoteIndex] = useState(0);
+  const [isQuotePaused, setIsQuotePaused] = useState(false);
+
   const videoThumbError =
     latestVideo !== null && failedVideoThumbId === latestVideo.id;
   const articleThumbError =
     latestArticle !== null && failedArticleThumbId === latestArticle.id;
+
+  const activeQuote = HERO_QUOTES[quoteIndex % HERO_QUOTES.length];
+
+  useEffect(() => {
+    if (isQuotePaused || HERO_QUOTES.length <= 1) return;
+    const timer = window.setTimeout(() => {
+      setQuoteIndex((prev) => (prev + 1) % HERO_QUOTES.length);
+    }, QUOTE_INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [quoteIndex, isQuotePaused]);
+
+  const handleOpenQuoteSource = () => {
+    if (activeQuote.kind === 'video') {
+      onOpenLatestVideo(activeQuote.targetId);
+    } else if (onOpenArticleById) {
+      onOpenArticleById(activeQuote.targetId);
+    } else {
+      document
+        .getElementById('artikel')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleNextQuote = () => {
+    setQuoteIndex((prev) => (prev + 1) % HERO_QUOTES.length);
+  };
 
   return (
     <section
@@ -39,13 +83,10 @@ export function HeroSection({
         <div className="grid grid-cols-1 items-center gap-8 lg:flex-1 lg:grid-cols-12 lg:gap-8">
           {/* Left editorial column */}
           <div className="flex flex-col justify-center lg:col-span-7">
-            <p className="text-sm font-medium text-[#CBD5E1] tracking-[0.01em]">
-              {PROFILE.name}
-              <span className="mx-2 text-[#47668F]" aria-hidden="true">
-                ·
-              </span>
-              {PROFILE.role}
-            </p>
+            <div className="space-y-0.5 text-sm leading-snug tracking-[0.01em]">
+              <p className="font-semibold text-white">{PROFILE.name}</p>
+              <p className="font-medium text-[#CBD5E1]">{PROFILE.role}</p>
+            </div>
 
             <h1 className="mt-3.5 font-serif text-[clamp(2.1rem,3.6vw,3.55rem)] font-medium leading-[1.07] tracking-[-0.02em] text-white lg:text-[clamp(2rem,min(3.8vw,6.2vh),3.5rem)]">
               Membedah{' '}
@@ -79,7 +120,11 @@ export function HeroSection({
           {/* Right portrait frame — maintains natural portrait ratio, centered proportionally */}
           <div className="flex justify-center lg:col-span-5 lg:justify-center">
             <figure className="flex w-full max-w-[360px] flex-col lg:w-auto lg:max-w-none">
-              <div className="group relative overflow-hidden rounded-lg border border-[#243E63] bg-[#0B192C] aspect-[4/5] w-full transition-colors duration-500 hover:border-[#F5C542]/55 lg:h-[clamp(240px,46vh,460px)] lg:w-auto lg:aspect-[4/5]">
+              <div
+                onMouseEnter={() => setIsQuotePaused(true)}
+                onMouseLeave={() => setIsQuotePaused(false)}
+                className="group relative overflow-hidden rounded-lg border border-[#243E63] bg-[#0B192C] aspect-[4/5] w-full transition-colors duration-500 hover:border-[#F5C542]/55 lg:h-[clamp(240px,46vh,460px)] lg:w-auto lg:aspect-[4/5]"
+              >
                 {!imgError ? (
                   <>
                     <img
@@ -104,10 +149,68 @@ export function HeroSection({
                     </span>
                   </div>
                 )}
+
+                {/* Rotating hook quotes lower-third overlay */}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06101D]/98 via-[#081526]/86 to-transparent px-3.5 pb-3 pt-14 lg:px-3 lg:pb-2.5 lg:pt-12 xl:px-4 xl:pb-3.5 xl:pt-16">
+                  <div className="border-l-2 border-[#F5C542] pl-2.5">
+                    <button
+                      type="button"
+                      onClick={handleOpenQuoteSource}
+                      className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C542]"
+                      aria-label={`Buka materi: ${activeQuote.sourceLabel}`}
+                    >
+                      <blockquote
+                        key={quoteIndex}
+                        className="quote-fade-in font-serif text-[12px] font-medium leading-[1.36] text-white/95 line-clamp-3 transition-colors hover:text-[#F5C542] sm:text-[13px] lg:text-[11.5px] xl:text-[13px]"
+                      >
+                        &ldquo;{activeQuote.text}&rdquo;
+                      </blockquote>
+                    </button>
+
+                    <div className="mt-1.5 flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={handleOpenQuoteSource}
+                        className="inline-flex min-w-0 items-center gap-1 truncate text-[10px] font-semibold tracking-wide text-[#F5C542] transition-opacity hover:opacity-80"
+                      >
+                        <span className="truncate">{activeQuote.sourceLabel}</span>
+                        <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      </button>
+
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <span className="font-mono text-[9.5px] text-[#CBD5E1]/75 tabular-nums">
+                          {String(quoteIndex + 1).padStart(2, '0')}/
+                          {String(HERO_QUOTES.length).padStart(2, '0')}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleNextQuote}
+                          aria-label="Kutipan berikutnya"
+                          className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-white/20 bg-[#0B192C]/70 text-white/85 transition-colors hover:border-[#F5C542] hover:text-[#F5C542] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C542]"
+                        >
+                          <ChevronRight className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Subtle bottom progress line */}
+                  <div
+                    aria-hidden="true"
+                    className="mt-2 h-[1.5px] w-full overflow-hidden rounded-full bg-white/12"
+                  >
+                    <div
+                      key={quoteIndex}
+                      className={`quote-progress-bar h-full w-full bg-[#F5C542]/80 ${
+                        isQuotePaused ? 'quote-progress-paused' : ''
+                      }`}
+                    />
+                  </div>
+                </div>
               </div>
-              <figcaption className="mt-2 flex items-center justify-between text-xs text-[#CBD5E1]">
-                <span>{PROFILE.shortName}</span>
-                <span>{PROFILE.city}</span>
+              <figcaption className="mt-2 flex items-center justify-between gap-3 text-xs text-[#CBD5E1]">
+                <span className="truncate">{PROFILE.shortName}</span>
+                <span className="shrink-0 whitespace-nowrap">{PROFILE.city}</span>
               </figcaption>
             </figure>
           </div>

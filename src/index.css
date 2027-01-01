@@ -90,3 +90,52 @@
   will-change: transform, opacity;
 }
 
+@keyframes nav-outline-glow {
+  0%,
+  100% {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(245, 197, 66, 0.75);
+  }
+  50% {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 0 2px rgba(245, 197, 66, 0.95),
+      0 0 20px rgba(245, 197, 66, 0.32);
+  }
+}
+
+.nav-outline-glow {
+  animation: nav-outline-glow 1.9s ease-in-out infinite;
+}
+
+@keyframes quote-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-fade-in {
+  animation: quote-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes quote-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.quote-progress-bar {
+  transform-origin: left center;
+  animation: quote-progress 10s linear forwards;
+}
+
+.quote-progress-paused {
+  animation-play-state: paused;
+}
+
+
