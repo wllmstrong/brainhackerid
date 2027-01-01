@@ -29,7 +29,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#1E3554] bg-[#0B192C]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
+      <div className="mx-auto flex h-[64px] max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
         {/* Zone 1: Full uncropped brand logo + wordmark */}
         <a
           href="#top"
@@ -39,7 +39,7 @@ export function Header({
             src={PROFILE.logo}
             alt="Logo The Consumer Brain Hacker — Practical Neuromarketing"
             referrerPolicy="no-referrer"
-            className="h-14 w-auto shrink-0 object-contain"
+            className="h-12 w-auto shrink-0 object-contain"
           />
           <span>{PROFILE.brand}</span>
         </a>

@@ -15,7 +15,7 @@ const PAGE_SECTIONS: PageSection[] = [
   { id: 'kontak', label: 'Kontak' },
 ];
 
-const HEADER_OFFSET = 88;
+const HEADER_OFFSET = 76;
 const ACTIVE_THRESHOLD = 140;
 
 function scrollToSection(id: string) {

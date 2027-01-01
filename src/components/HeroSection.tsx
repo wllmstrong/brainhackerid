@@ -30,9 +30,13 @@ export function HeroSection({
     latestArticle !== null && failedArticleThumbId === latestArticle.id;
 
   return (
-    <section id="top" className="border-b border-[#1E3554] bg-[#0E2038] text-white">
-      <div className="mx-auto max-w-6xl px-6 pt-12 pb-12 lg:px-8 lg:pt-16 lg:pb-14">
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
+    <section
+      id="top"
+      className="border-b border-[#1E3554] bg-[#0E2038] text-white"
+    >
+      <div className="mx-auto flex max-w-6xl flex-col px-6 py-8 lg:min-h-[calc(100svh-64px)] lg:justify-between lg:px-8 lg:py-5 xl:py-6">
+        {/* Top Hero Split — fluidly scales with desktop viewport height */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:flex-1 lg:grid-cols-12 lg:gap-10">
           {/* Left editorial column */}
           <div className="flex flex-col justify-center lg:col-span-7">
             <p className="text-sm font-medium text-[#CBD5E1] tracking-[0.01em]">
@@ -43,28 +47,28 @@ export function HeroSection({
               {PROFILE.role}
             </p>
 
-            <h1 className="mt-5 font-serif text-[clamp(2.35rem,4.4vw,3.9rem)] font-medium leading-[1.08] tracking-[-0.02em] text-white">
+            <h1 className="mt-3.5 font-serif text-[clamp(2.1rem,3.6vw,3.55rem)] font-medium leading-[1.07] tracking-[-0.02em] text-white lg:text-[clamp(2rem,min(3.8vw,6.2vh),3.5rem)]">
               Membedah{' '}
               <span className="text-[#F5C542]">perilaku konsumen</span>,
               merancang{' '}
               <span className="text-[#F5C542]">pertumbuhan bisnis</span>.
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#CBD5E1] sm:text-[17px]">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#CBD5E1] sm:text-[15px] lg:text-[clamp(0.875rem,1.9vh,1rem)]">
               {PROFILE.tagline}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-6">
+            <div className="mt-6 flex flex-wrap items-center gap-5 lg:mt-5 xl:mt-7">
               <a
                 href="#video"
-                className="inline-flex min-h-[44px] items-center gap-2.5 rounded-md bg-[#F5C542] px-6 py-3 text-sm font-semibold text-[#0B192C] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E5B430] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C542]"
+                className="inline-flex min-h-[42px] items-center gap-2.5 rounded-md bg-[#F5C542] px-5 py-2.5 text-sm font-semibold text-[#0B192C] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E5B430] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C542]"
               >
                 <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                 Tonton Video Strategi
               </a>
               <a
                 href="#artikel"
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-white underline decoration-[#64748B] underline-offset-8 whitespace-nowrap shrink-0 transition-colors duration-150 hover:decoration-[#F5C542] hover:text-[#F5C542]"
+                className="inline-flex min-h-[42px] items-center gap-1.5 text-sm font-semibold text-white underline decoration-[#64748B] underline-offset-8 whitespace-nowrap shrink-0 transition-colors duration-150 hover:decoration-[#F5C542] hover:text-[#F5C542]"
               >
                 Baca &amp; Unduh Artikel PDF
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -72,10 +76,10 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right portrait frame */}
-          <div className="lg:col-span-5">
-            <figure className="flex h-full flex-col">
-              <div className="relative flex-1 overflow-hidden rounded-lg border border-[#243E63] bg-[#0B192C] aspect-[4/5] lg:aspect-auto lg:min-h-[460px]">
+          {/* Right portrait frame — maintains natural portrait ratio and scales to viewport height */}
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <figure className="flex w-full max-w-[360px] flex-col lg:w-auto lg:max-w-none">
+              <div className="relative overflow-hidden rounded-lg border border-[#243E63] bg-[#0B192C] aspect-[4/5] w-full lg:h-[clamp(240px,46vh,460px)] lg:w-auto lg:aspect-[4/5]">
                 {!imgError ? (
                   <img
                     src={PROFILE.portrait}
@@ -95,7 +99,7 @@ export function HeroSection({
                   </div>
                 )}
               </div>
-              <figcaption className="mt-3 flex items-center justify-between text-xs text-[#CBD5E1]">
+              <figcaption className="mt-2 flex items-center justify-between text-xs text-[#CBD5E1]">
                 <span>{PROFILE.shortName}</span>
                 <span>{PROFILE.city}</span>
               </figcaption>
@@ -103,142 +107,143 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Full-width 4-column credential strip below hero split */}
-        <div className="mt-12 grid grid-cols-1 gap-6 border-t border-[#1E3554] pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {KEY_CREDENTIALS.map((item) => (
-            <div key={item.value}>
-              <p className="font-serif text-xl font-medium text-[#F5C542] tabular-nums">
-                {item.value}
-              </p>
-              <p className="mt-1.5 text-sm leading-snug text-[#CBD5E1]">
-                {item.label}
-              </p>
-            </div>
-          ))}
-        </div>
+        {/* Bottom Dock: 4-column credential strip + latest video & article cards */}
+        <div className="mt-6 lg:mt-4">
+          <div className="grid grid-cols-1 gap-4 border-t border-[#1E3554] pt-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {KEY_CREDENTIALS.map((item) => (
+              <div key={item.value}>
+                <p className="font-serif text-lg font-medium text-[#F5C542] tabular-nums lg:text-[1.15rem]">
+                  {item.value}
+                </p>
+                <p className="mt-0.5 text-xs leading-snug text-[#CBD5E1] sm:text-[13px]">
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
 
-        {/* Latest video & latest article bar */}
-        {(latestVideo || latestArticle) && (
-          <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#1E3554] pt-8 md:grid-cols-2">
-            {latestVideo && (
-              <button
-                type="button"
-                onClick={() => onOpenLatestVideo(latestVideo.id)}
-                className="group flex items-center gap-4 rounded-lg border border-[#1E3554] bg-[#0B192C]/80 p-3.5 text-left transition-colors duration-150 hover:border-[#F5C542]/75 hover:bg-[#0B192C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C542]"
-              >
-                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-md border border-[#243E63] bg-[#142742]">
-                  {!videoThumbError ? (
-                    <img
-                      src={`https://i.ytimg.com/vi/${latestVideo.id}/mqdefault.jpg`}
-                      alt={latestVideo.title}
-                      referrerPolicy="no-referrer"
-                      onError={() => setFailedVideoThumbId(latestVideo.id)}
-                      className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-[#F5C542]">
-                      <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-                    </div>
-                  )}
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/30">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F5C542] text-[#0B192C]">
-                      <Play className="h-3 w-3 fill-current ml-0.5" aria-hidden="true" />
-                    </span>
-                  </span>
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-2 text-[11px] font-semibold tracking-wider text-[#F5C542]">
-                    <span>VIDEO TERBARU</span>
-                    {isLatestVideoUnseen && (
-                      <span className="inline-flex items-center gap-1 font-sans text-[11px] font-medium tracking-normal text-[#E2E8F0]">
-                        <span
-                          className="h-1.5 w-1.5 rounded-full bg-[#F5C542]"
-                          aria-hidden="true"
-                        />
-                        Baru
-                      </span>
+          {(latestVideo || latestArticle) && (
+            <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#1E3554] pt-4 md:grid-cols-2">
+              {latestVideo && (
+                <button
+                  type="button"
+                  onClick={() => onOpenLatestVideo(latestVideo.id)}
+                  className="group flex items-center gap-3.5 rounded-lg border border-[#1E3554] bg-[#0B192C]/80 p-3 text-left transition-colors duration-150 hover:border-[#F5C542]/75 hover:bg-[#0B192C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C542]"
+                >
+                  <div className="relative h-14 w-22 shrink-0 overflow-hidden rounded-md border border-[#243E63] bg-[#142742]">
+                    {!videoThumbError ? (
+                      <img
+                        src={`https://i.ytimg.com/vi/${latestVideo.id}/mqdefault.jpg`}
+                        alt={latestVideo.title}
+                        referrerPolicy="no-referrer"
+                        onError={() => setFailedVideoThumbId(latestVideo.id)}
+                        className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-[#F5C542]">
+                        <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                      </div>
                     )}
-                  </p>
-                  <p className="mt-1 font-serif text-[15px] font-medium leading-snug text-white line-clamp-2 group-hover:text-[#F5C542] transition-colors">
-                    {latestVideo.title}
-                  </p>
-                  {(getVideoDateLabel(latestVideo.publishedAt, latestVideo.publishedLabel) ||
-                    getVideoViewLabel(latestVideo.viewCount, latestVideo.viewLabel)) && (
-                    <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] text-[#94A3B8] tabular-nums">
-                      {getVideoDateLabel(latestVideo.publishedAt, latestVideo.publishedLabel) && (
-                        <span>
-                          {getVideoDateLabel(latestVideo.publishedAt, latestVideo.publishedLabel)}
-                        </span>
-                      )}
-                      {getVideoDateLabel(latestVideo.publishedAt, latestVideo.publishedLabel) &&
-                        getVideoViewLabel(latestVideo.viewCount, latestVideo.viewLabel) && (
-                          <span aria-hidden="true">·</span>
-                        )}
-                      {getVideoViewLabel(latestVideo.viewCount, latestVideo.viewLabel) && (
-                        <span>
-                          {getVideoViewLabel(latestVideo.viewCount, latestVideo.viewLabel)}
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/30">
+                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F5C542] text-[#0B192C]">
+                        <Play className="h-2.5 w-2.5 fill-current ml-0.5" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-2 text-[10px] font-semibold tracking-wider text-[#F5C542]">
+                      <span>VIDEO TERBARU</span>
+                      {isLatestVideoUnseen && (
+                        <span className="inline-flex items-center gap-1 font-sans text-[10px] font-medium tracking-normal text-[#E2E8F0]">
+                          <span
+                            className="h-1.5 w-1.5 rounded-full bg-[#F5C542]"
+                            aria-hidden="true"
+                          />
+                          Baru
                         </span>
                       )}
                     </p>
-                  )}
-                </div>
-
-                <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-[#64748B] transition-colors group-hover:text-[#F5C542]"
-                  aria-hidden="true"
-                />
-              </button>
-            )}
-
-            {latestArticle && (
-              <button
-                type="button"
-                onClick={() => onOpenLatestArticle(latestArticle)}
-                className="group flex items-center gap-4 rounded-lg border border-[#1E3554] bg-[#0B192C]/80 p-3.5 text-left transition-colors duration-150 hover:border-[#F5C542]/75 hover:bg-[#0B192C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C542]"
-              >
-                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-md border border-[#243E63] bg-[#142742]">
-                  {latestArticle.thumbnail && !articleThumbError ? (
-                    <img
-                      src={latestArticle.thumbnail}
-                      alt={latestArticle.title}
-                      referrerPolicy="no-referrer"
-                      onError={() => setFailedArticleThumbId(latestArticle.id)}
-                      className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#173054] to-[#0B192C] text-[#F5C542]">
-                      <BookOpen className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                  )}
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-2 text-[11px] font-semibold tracking-wider text-[#F5C542]">
-                    <span>ARTIKEL PDF TERBARU</span>
-                    {isLatestArticleUnseen && (
-                      <span className="inline-flex items-center gap-1 font-sans text-[11px] font-medium tracking-normal text-[#E2E8F0]">
-                        <span
-                          className="h-1.5 w-1.5 rounded-full bg-[#F5C542]"
-                          aria-hidden="true"
-                        />
-                        Baru
-                      </span>
+                    <p className="mt-0.5 font-serif text-sm font-medium leading-snug text-white line-clamp-1 sm:line-clamp-2 group-hover:text-[#F5C542] transition-colors">
+                      {latestVideo.title}
+                    </p>
+                    {(getVideoDateLabel(latestVideo.publishedAt, latestVideo.publishedLabel) ||
+                      getVideoViewLabel(latestVideo.viewCount, latestVideo.viewLabel)) && (
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-[#94A3B8] tabular-nums">
+                        {getVideoDateLabel(latestVideo.publishedAt, latestVideo.publishedLabel) && (
+                          <span>
+                            {getVideoDateLabel(latestVideo.publishedAt, latestVideo.publishedLabel)}
+                          </span>
+                        )}
+                        {getVideoDateLabel(latestVideo.publishedAt, latestVideo.publishedLabel) &&
+                          getVideoViewLabel(latestVideo.viewCount, latestVideo.viewLabel) && (
+                            <span aria-hidden="true">·</span>
+                          )}
+                        {getVideoViewLabel(latestVideo.viewCount, latestVideo.viewLabel) && (
+                          <span>
+                            {getVideoViewLabel(latestVideo.viewCount, latestVideo.viewLabel)}
+                          </span>
+                        )}
+                      </p>
                     )}
-                  </p>
-                  <p className="mt-1 font-serif text-[15px] font-medium leading-snug text-white line-clamp-2 group-hover:text-[#F5C542] transition-colors">
-                    {latestArticle.title}
-                  </p>
-                </div>
+                  </div>
 
-                <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-[#64748B] transition-colors group-hover:text-[#F5C542]"
-                  aria-hidden="true"
-                />
-              </button>
-            )}
-          </div>
-        )}
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-[#64748B] transition-colors group-hover:text-[#F5C542]"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+
+              {latestArticle && (
+                <button
+                  type="button"
+                  onClick={() => onOpenLatestArticle(latestArticle)}
+                  className="group flex items-center gap-3.5 rounded-lg border border-[#1E3554] bg-[#0B192C]/80 p-3 text-left transition-colors duration-150 hover:border-[#F5C542]/75 hover:bg-[#0B192C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5C542]"
+                >
+                  <div className="relative h-14 w-22 shrink-0 overflow-hidden rounded-md border border-[#243E63] bg-[#142742]">
+                    {latestArticle.thumbnail && !articleThumbError ? (
+                      <img
+                        src={latestArticle.thumbnail}
+                        alt={latestArticle.title}
+                        referrerPolicy="no-referrer"
+                        onError={() => setFailedArticleThumbId(latestArticle.id)}
+                        className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#173054] to-[#0B192C] text-[#F5C542]">
+                        <BookOpen className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-2 text-[10px] font-semibold tracking-wider text-[#F5C542]">
+                      <span>ARTIKEL PDF TERBARU</span>
+                      {isLatestArticleUnseen && (
+                        <span className="inline-flex items-center gap-1 font-sans text-[10px] font-medium tracking-normal text-[#E2E8F0]">
+                          <span
+                            className="h-1.5 w-1.5 rounded-full bg-[#F5C542]"
+                            aria-hidden="true"
+                          />
+                          Baru
+                        </span>
+                      )}
+                    </p>
+                    <p className="mt-0.5 font-serif text-sm font-medium leading-snug text-white line-clamp-1 sm:line-clamp-2 group-hover:text-[#F5C542] transition-colors">
+                      {latestArticle.title}
+                    </p>
+                  </div>
+
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-[#64748B] transition-colors group-hover:text-[#F5C542]"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
