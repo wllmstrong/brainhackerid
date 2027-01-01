@@ -36,7 +36,7 @@ export function HeroSection({
     >
       <div className="mx-auto flex max-w-6xl flex-col px-6 py-8 lg:min-h-[calc(100svh-64px)] lg:justify-between lg:px-8 lg:py-5 xl:py-6">
         {/* Top Hero Split — fluidly scales with desktop viewport height */}
-        <div className="grid grid-cols-1 items-center gap-8 lg:flex-1 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-8 lg:flex-1 lg:grid-cols-12 lg:gap-8">
           {/* Left editorial column */}
           <div className="flex flex-col justify-center lg:col-span-7">
             <p className="text-sm font-medium text-[#CBD5E1] tracking-[0.01em]">
@@ -76,8 +76,8 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right portrait frame — maintains natural portrait ratio and scales to viewport height */}
-          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+          {/* Right portrait frame — maintains natural portrait ratio, centered proportionally */}
+          <div className="flex justify-center lg:col-span-5 lg:justify-center">
             <figure className="flex w-full max-w-[360px] flex-col lg:w-auto lg:max-w-none">
               <div className="group relative overflow-hidden rounded-lg border border-[#243E63] bg-[#0B192C] aspect-[4/5] w-full transition-colors duration-500 hover:border-[#F5C542]/55 lg:h-[clamp(240px,46vh,460px)] lg:w-auto lg:aspect-[4/5]">
                 {!imgError ? (
@@ -115,7 +115,7 @@ export function HeroSection({
 
         {/* Bottom Dock: 4-column credential strip + latest video & article cards */}
         <div className="mt-6 lg:mt-4">
-          <div className="grid grid-cols-1 gap-4 border-t border-[#1E3554] pt-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div className="grid grid-cols-1 gap-4 border-t border-[#1E3554] pt-4 sm:grid-cols-2 lg:gap-6">
             {KEY_CREDENTIALS.map((item) => (
               <div key={item.value}>
                 <p className="font-serif text-lg font-medium text-[#F5C542] tabular-nums lg:text-[1.15rem]">

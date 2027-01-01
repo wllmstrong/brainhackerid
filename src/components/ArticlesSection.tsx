@@ -189,7 +189,7 @@ export function ArticlesSection({
               <span className="tabular-nums">{allArticles.length} Publikasi Asli</span>
             </p>
             <h2 className="mt-3 font-serif text-3xl font-medium leading-tight text-[#1C1917] lg:text-[2.25rem]">
-              Unduh e-book &amp; artikel PDF langsung tanpa login.
+              Unduh e-book &amp; artikel PDF.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#57534E] sm:text-base">
               Kumpulan e-book dan artikel pilihan seputar strategi bisnis,

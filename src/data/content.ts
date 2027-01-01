@@ -3,7 +3,7 @@ export const PROFILE = {
   logo: '/assets/aistudio/Golden_Neural_Brain_Marketing_Logo-removebg-preview_74f2f9dc.png',
   name: 'Hengky Njoto Widjaja, S.E., M.M.',
   shortName: 'Hengky Njoto Widjaja',
-  role: 'Konsultan Strategi Bisnis & Practical Neuromarketing',
+  role: 'Konsultan Strategi Bisnis, Practical Neuromarketing & In-House Training',
   city: 'Bandung, Indonesia',
   contactEmail: 'smartworkshop123@gmail.com',
   portrait: '/assets/aistudio/_J2G3917__1__b9550e60.jpg',
@@ -15,9 +15,10 @@ export const PROFILE = {
   driveFolderUrl:
     'https://drive.google.com/drive/folders/1iBPFEB1vGsgsSDGgWbdLxAHEWdGu2F0V',
   tagline:
-    'Membongkar cara kerja otak dan perilaku pelanggan, lalu menerjemahkannya menjadi strategi pemasaran, penjualan, dan keputusan bisnis yang berdampak.',
+    'Membongkar cara kerja otak dan perilaku pelanggan, lalu menerjemahkannya menjadi program in-house training perusahaan, strategi pemasaran, dan keputusan bisnis yang berdampak.',
   bioParagraphs: [
-    'Hengky Njoto Widjaja, S.E., M.M. adalah konsultan manajemen, pembicara bisnis, dan edukator strategi pemasaran berbasis di Bandung yang memadukan ilmu ekonomi manajemen dengan pendekatan perilaku konsumen (Practical Neuromarketing).',
+    'Hengky Njoto Widjaja, S.E., M.M. adalah konsultan manajemen, pembicara bisnis, fasilitator in-house training, dan edukator strategi pemasaran berbasis di Bandung yang memadukan ilmu ekonomi manajemen dengan pendekatan perilaku konsumen (Practical Neuromarketing).',
+    'Melalui BRAINHACKER.ID, ia membantu perusahaan merancang dan menyelenggarakan program in-house training yang disesuaikan dengan tantangan industri masing-masing — mulai dari penguatan tim pemasaran, penjualan, layanan pelanggan, hingga pengambilan keputusan manajerial agar lebih tajam dan berdampak langsung pada kinerja.',
     'Melalui kanal edukasi Practical Neuromarketing dan seri Laboratorium Perilaku, ia membedah alasan di balik keputusan pembelian manusia di berbagai sektor — mulai dari layanan kesehatan, FMCG, manufaktur cat dan konstruksi, kuliner diet, hingga transformasi bisnis keluarga.',
     'Di ranah organisasi dan pengembangan ekosistem industri, ia aktif berkiprah dalam penguatan kapasitas pelaku usaha menengah serta pernah mengemban amanah sebagai Wakil Ketua Kompartemen Industri Menengah KADIN Jawa Barat.',
   ],
@@ -31,14 +32,6 @@ export interface CredentialItem {
 }
 
 export const KEY_CREDENTIALS: CredentialItem[] = [
-  {
-    value: 'S.E., M.M.',
-    label: 'Latar belakang Sarjana Ekonomi & Magister Manajemen',
-  },
-  {
-    value: 'KADIN Jabar',
-    label: 'Aktivitas kepemimpinan industri menengah daerah',
-  },
   {
     value: '5+ Sektor',
     label: 'Bedah kasus kesehatan, FMCG, ritel, jasa & keluarga',

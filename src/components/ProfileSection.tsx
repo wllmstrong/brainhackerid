@@ -52,9 +52,17 @@ export function ProfileSection() {
 
         {/* 3-column numbered methodology */}
         <div className="mt-16 border-t border-[#E2DDD3] pt-12">
-          <p className="text-xs font-medium tracking-wider text-[#78716C]">
-            Pendekatan Konsultasi
-          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <p className="text-xs font-medium tracking-wider text-[#78716C]">
+              Pendekatan In-House Training &amp; Konsultasi
+            </p>
+            <a
+              href="#kontak"
+              className="text-xs font-semibold text-[#8C2323] underline decoration-[#8C2323]/40 underline-offset-4 transition-colors hover:text-[#6F1A1A] hover:decoration-[#6F1A1A]"
+            >
+              Ajukan Program In-House Training &rarr;
+            </a>
+          </div>
           <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
             {METHODOLOGY_STEPS.map((step) => (
               <div
